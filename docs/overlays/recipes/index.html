@@ -818,6 +818,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#pi-vibepod-board-oauth-sign-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pi + vibepod-board (OAuth sign-in)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#agent-tooling-rtk-and-graphify" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1153,6 +1164,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#pi-vibepod-board-oauth-sign-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pi + vibepod-board (OAuth sign-in)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#agent-tooling-rtk-and-graphify" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1383,6 +1405,76 @@ the baked-in extension:</p>
   on first use, so an unpinned name resolves to whatever is latest that day
   and needs registry access at runtime. Pin it, or bake the server into the
   overlay next to the adapter and point <code>command</code> at it.</li>
+</ul>
+<h2 id="pi-vibepod-board-oauth-sign-in">pi + vibepod-board (OAuth sign-in)<a class="headerlink" href="#pi-vibepod-board-oauth-sign-in" title="Permanent link">&para;</a></h2>
+<p>pi's built-in MCP support can sign in to
+<a href="https://github.com/VibePod/vibepod-board">vibepod-board</a> through the browser,
+so no board token has to be pasted into a config file. OAuth asks for two
+things a container does not offer on its own: pi only signs in to a server on
+HTTPS or <code>localhost</code>, and the browser on the host has to reach the callback
+listener pi opens on the container's loopback interface. Two <code>socat</code> forwards
+close both gaps. Starting them from the image entrypoint keeps the project
+free of <code>agents.pi.init</code> configuration.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c"># .vibepod/overlay/pi/Dockerfile — no FROM line</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">RUN</span><span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>--no-install-recommends<span class="w"> </span>socat<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/lib/apt/lists/*
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="c"># Forward localhost:3000 to the board and port 8766 to pi's OAuth callback</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="c"># listener on 127.0.0.1:8765, then hand over to the image's own entrypoint.</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="k">RUN</span><span class="w"> </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span><span class="s1">'#!/bin/sh'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">    </span><span class="s1">'socat TCP-LISTEN:3000,bind=127.0.0.1,fork,reuseaddr TCP:vibepod-board:3000 &amp;'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">    </span><span class="s1">'socat TCP-LISTEN:8766,fork,reuseaddr TCP:127.0.0.1:8765 &amp;'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">    </span><span class="s1">'exec /usr/local/bin/entrypoint.sh "$@"'</span><span class="w"> </span>&gt;<span class="w"> </span>/usr/local/bin/board-forward.sh<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">    </span><span class="o">&amp;&amp;</span><span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </span>/usr/local/bin/board-forward.sh
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="k">ENTRYPOINT</span><span class="w"> </span><span class="p">[</span><span class="s2">"/usr/local/bin/board-forward.sh"</span><span class="p">]</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"pi"</span><span class="p">]</span>
+</code></pre></div>
+<p>Commit the server entry pi reads at startup, <code>.pi/mcp.json</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">{</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="nt">"vibepod-board"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">      </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/mcp"</span><span class="p">,</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">      </span><span class="nt">"oauth"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"callbackPort"</span><span class="p">:</span><span class="w"> </span><span class="mi">8765</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="p">}</span>
+</code></pre></div>
+<p>Sign in once, publishing the callback port for that run:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>vp<span class="w"> </span>run<span class="w"> </span>pi<span class="w"> </span>-p<span class="w"> </span><span class="m">127</span>.0.0.1:8765:8766
+</code></pre></div>
+<p>Trust the project when pi asks, run <code>/mcp login vibepod-board</code>, open the
+sign-in URL in the browser on the host, and pick the board projects pi may
+use. pi stores the credentials in its config directory, which VibePod keeps
+between runs, so from then on a plain <code>vp run pi</code> starts with the board
+connected.</p>
+<ul>
+<li><strong><code>localhost:3000</code> inside the container</strong> — pi refuses OAuth over plain
+  HTTP unless the server is on a loopback address, and the board accepts no
+  other non-HTTPS <code>PUBLIC_URL</code>. The first forward makes the board's default
+  address, <code>http://localhost:3000</code>, work from inside the container too.</li>
+<li><strong>Port 8766</strong> — pi's callback listener binds <code>127.0.0.1:8765</code> in the
+  container, where a published port cannot reach it. The second forward
+  listens on 8766 on all interfaces and relays to it;
+  <code>-p 127.0.0.1:8765:8766</code> maps it back to the port the browser is redirected
+  to, on the host's loopback only. The port is needed for the sign-in run
+  alone.</li>
+<li><strong>Entrypoint wrapper instead of <code>init</code></strong> — <code>agents.pi.init</code> could start the
+  same forwards, but needs a <code>.vibepod/config.yaml</code> next to the overlay. The
+  wrapper <code>exec</code>s the image's own entrypoint, so UID mapping still runs.
+  <code>CMD</code> is repeated because setting <code>ENTRYPOINT</code> clears the inherited one.</li>
+<li><strong>Per-agent overlay</strong> — the wrapper calls the pi image's entrypoint by
+  path, and other agents in the project do not need the forwards.</li>
+<li><strong>Board address</strong> — the forward targets <code>vibepod-board:3000</code>, the alias and
+  port from the board's <code>compose.yml</code> on the
+  <a href="../../integrations/#services-on-the-vibepod-network">VibePod network</a>.
+  Adjust it if your board runs elsewhere. The board needs a version with
+  OAuth sign-in.</li>
+<li><strong>Not together with pi-mcp-adapter</strong> — the adapter from the previous recipe
+  replaces pi's built-in MCP support, which reads <code>.pi/mcp.json</code> and provides
+  <code>/mcp login</code>.</li>
+<li><strong>Token instead of OAuth</strong> — pi can send a board API token as an
+  <code>Authorization</code> header to <code>http://vibepod-board:3000/mcp</code> directly; that
+  needs no overlay at all.</li>
 </ul>
 <h2 id="agent-tooling-rtk-and-graphify">Agent tooling: RTK and Graphify<a class="headerlink" href="#agent-tooling-rtk-and-graphify" title="Permanent link">&para;</a></h2>
 <p>Fragments that install <a href="https://github.com/rtk-ai/rtk">RTK</a> and

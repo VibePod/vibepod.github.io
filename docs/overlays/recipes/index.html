@@ -1283,7 +1283,7 @@ ghostscript, and tesseract for PDF and OCR work. Described in his
 <a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="nb">cd</span><span class="w"> </span>/tmp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span>sed<span class="w"> </span><span class="s1">'s|pixi-aarch64-unknown-linux-musl.tar.gz|/tmp/pixi.tar.gz|g'</span><span class="w"> </span>pixi.sha256<span class="w"> </span><span class="p">|</span><span class="w"> </span>sha256sum<span class="w"> </span>-c<span class="w"> </span>-<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">    </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="si">${</span><span class="nv">PIXI_HOME</span><span class="si">}</span>/bin<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">    </span>tar<span class="w"> </span>xzf<span class="w"> </span>/tmp/pixi.tar.gz<span class="w"> </span>-C<span class="w"> </span><span class="si">${</span><span class="nv">PIXI_HOME</span><span class="si">}</span>/bin<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">    </span>tar<span class="w"> </span>--no-same-owner<span class="w"> </span>-xzf<span class="w"> </span>/tmp/pixi.tar.gz<span class="w"> </span>-C<span class="w"> </span><span class="si">${</span><span class="nv">PIXI_HOME</span><span class="si">}</span>/bin<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">    </span>chmod<span class="w"> </span>+x<span class="w"> </span><span class="si">${</span><span class="nv">PIXI_HOME</span><span class="si">}</span>/bin/pixi<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">    </span>rm<span class="w"> </span>-f<span class="w"> </span>/tmp/pixi.tar.gz<span class="w"> </span>/tmp/pixi.sha256
 <a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>
@@ -1299,12 +1299,34 @@ ghostscript, and tesseract for PDF and OCR work. Described in his
 <a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="k">RUN</span><span class="w"> </span>pixi<span class="w"> </span>add<span class="w"> </span>poppler<span class="w"> </span>qpdf<span class="w"> </span>ghostscript<span class="w"> </span>tesseract
 <a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>
 <a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="k">ENV</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span>/opt/vp_pixi/.pixi/envs/default/bin:<span class="nv">$PATH</span>
+<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>
+<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a><span class="c"># Keep workspace environments off the bind-mounted `.pixi`, which the host may</span>
+<a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a><span class="c"># have populated for a different platform.</span>
+<a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a><span class="c"># The directory is named after `uname -m`, so each architecture gets its own</span>
+<a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a><span class="c"># tree (/workspace/.pixi-linux-aarch64, /workspace/.pixi-linux-x86_64).</span>
+<a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a><span class="k">RUN</span><span class="w"> </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'detached-environments = "/workspace/.pixi-linux-%s"\n'</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>uname<span class="w"> </span>-m<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a><span class="w">    </span>&gt;<span class="w"> </span><span class="si">${</span><span class="nv">PIXI_HOME</span><span class="si">}</span>/config.toml<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-36" name="__codelineno-5-36" href="#__codelineno-5-36"></a><span class="w">    </span>cat<span class="w"> </span><span class="si">${</span><span class="nv">PIXI_HOME</span><span class="si">}</span>/config.toml
+<a id="__codelineno-5-37" name="__codelineno-5-37" href="#__codelineno-5-37"></a>
+<a id="__codelineno-5-38" name="__codelineno-5-38" href="#__codelineno-5-38"></a><span class="c"># `pixi global install` writes into PIXI_HOME and PIXI_HOME/bin, so the</span>
+<a id="__codelineno-5-39" name="__codelineno-5-39" href="#__codelineno-5-39"></a><span class="c"># harness user needs write access to both. The sticky bit stops that user from</span>
+<a id="__codelineno-5-40" name="__codelineno-5-40" href="#__codelineno-5-40"></a><span class="c"># replacing or deleting root's files there (bin/pixi stays root-owned, 755).</span>
+<a id="__codelineno-5-41" name="__codelineno-5-41" href="#__codelineno-5-41"></a><span class="c"># Only the directories change, so this layer doesn't copy the pixi binary.</span>
+<a id="__codelineno-5-42" name="__codelineno-5-42" href="#__codelineno-5-42"></a><span class="k">RUN</span><span class="w"> </span>chmod<span class="w"> </span><span class="m">1777</span><span class="w"> </span><span class="si">${</span><span class="nv">PIXI_HOME</span><span class="si">}</span><span class="w"> </span><span class="si">${</span><span class="nv">PIXI_HOME</span><span class="si">}</span>/bin
 </code></pre></div>
 <ul>
 <li>Targets an arm64 host; on x86_64 replace <code>aarch64</code> with <code>x86_64</code> in both
   <code>ADD</code> URLs and the <code>sed</code> pattern.</li>
 <li>Uses <code>latest</code>; pin a release (as in the previous recipe) for
   reproducibility.</li>
+<li>The <code>detached-environments</code> setting is an example. It is global, so a
+  project's own <code>.pixi/config.toml</code> overrides it; for a new project it is a
+  starting point. That file is in the bind-mounted <code>.pixi</code>, so the container
+  reads it too: with <code>detached-environments = false</code> there, pixi in the
+  container installs into the host's <code>.pixi/envs</code> and can overwrite the host
+  environments.</li>
+<li>The environments live in the workspace: add <code>.pixi-linux-*/</code> to the
+  project's <code>.gitignore</code>.</li>
 </ul>
 <h2 id="pi-mcp-servers-pi-mcp-adapter">pi + MCP servers (pi-mcp-adapter)<a class="headerlink" href="#pi-mcp-servers-pi-mcp-adapter" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/nicobailon/pi-mcp-adapter">pi-mcp-adapter</a> is the pi

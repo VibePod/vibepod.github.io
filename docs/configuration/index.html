@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -53,7 +53,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1032,6 +1032,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#strict-network-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strict network mode
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1335,6 +1346,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#strict-network-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strict network mode
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1598,14 +1620,15 @@
 <a id="__codelineno-0-221" name="__codelineno-0-221" href="#__codelineno-0-221"></a>
 <a id="__codelineno-0-222" name="__codelineno-0-222" href="#__codelineno-0-222"></a><span class="nt">proxy</span><span class="p">:</span>
 <a id="__codelineno-0-223" name="__codelineno-0-223" href="#__codelineno-0-223"></a><span class="w">  </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<a id="__codelineno-0-224" name="__codelineno-0-224" href="#__codelineno-0-224"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vibepod/proxy:latest</span>
-<a id="__codelineno-0-225" name="__codelineno-0-225" href="#__codelineno-0-225"></a><span class="w">  </span><span class="nt">db_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~/.config/vibepod/proxy/proxy.db</span>
-<a id="__codelineno-0-226" name="__codelineno-0-226" href="#__codelineno-0-226"></a><span class="w">  </span><span class="nt">ca_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~/.config/vibepod/proxy/mitmproxy</span>
-<a id="__codelineno-0-227" name="__codelineno-0-227" href="#__codelineno-0-227"></a><span class="w">  </span><span class="nt">ca_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~/.config/vibepod/proxy/mitmproxy/mitmproxy-ca-cert.pem</span>
-<a id="__codelineno-0-228" name="__codelineno-0-228" href="#__codelineno-0-228"></a><span class="w">  </span><span class="nt">filter</span><span class="p">:</span>
-<a id="__codelineno-0-229" name="__codelineno-0-229" href="#__codelineno-0-229"></a><span class="w">    </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">open</span><span class="w"> </span><span class="c1"># open | allow | deny</span>
-<a id="__codelineno-0-230" name="__codelineno-0-230" href="#__codelineno-0-230"></a><span class="w">    </span><span class="nt">allow</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
-<a id="__codelineno-0-231" name="__codelineno-0-231" href="#__codelineno-0-231"></a><span class="w">    </span><span class="nt">deny</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
+<a id="__codelineno-0-224" name="__codelineno-0-224" href="#__codelineno-0-224"></a><span class="w">  </span><span class="nt">strict</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w"> </span><span class="c1"># agents join an internal network, the proxy is the only way out</span>
+<a id="__codelineno-0-225" name="__codelineno-0-225" href="#__codelineno-0-225"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vibepod/proxy:latest</span>
+<a id="__codelineno-0-226" name="__codelineno-0-226" href="#__codelineno-0-226"></a><span class="w">  </span><span class="nt">db_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~/.config/vibepod/proxy/proxy.db</span>
+<a id="__codelineno-0-227" name="__codelineno-0-227" href="#__codelineno-0-227"></a><span class="w">  </span><span class="nt">ca_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~/.config/vibepod/proxy/mitmproxy</span>
+<a id="__codelineno-0-228" name="__codelineno-0-228" href="#__codelineno-0-228"></a><span class="w">  </span><span class="nt">ca_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~/.config/vibepod/proxy/mitmproxy/mitmproxy-ca-cert.pem</span>
+<a id="__codelineno-0-229" name="__codelineno-0-229" href="#__codelineno-0-229"></a><span class="w">  </span><span class="nt">filter</span><span class="p">:</span>
+<a id="__codelineno-0-230" name="__codelineno-0-230" href="#__codelineno-0-230"></a><span class="w">    </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">open</span><span class="w"> </span><span class="c1"># open | allow | deny</span>
+<a id="__codelineno-0-231" name="__codelineno-0-231" href="#__codelineno-0-231"></a><span class="w">    </span><span class="nt">allow</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
+<a id="__codelineno-0-232" name="__codelineno-0-232" href="#__codelineno-0-232"></a><span class="w">    </span><span class="nt">deny</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
 </code></pre></div>
 <h2 id="environment-variables">Environment variables<a class="headerlink" href="#environment-variables" title="Permanent link">&para;</a></h2>
 <p>These variables override the corresponding config keys without editing any file:</p>
@@ -1657,6 +1680,11 @@
 <td><code>VP_PROXY_ENABLED</code></td>
 <td><code>proxy.enabled</code></td>
 <td><code>VP_PROXY_ENABLED=false</code></td>
+</tr>
+<tr>
+<td><code>VP_PROXY_STRICT</code></td>
+<td><code>proxy.strict</code></td>
+<td><code>VP_PROXY_STRICT=false</code></td>
 </tr>
 <tr>
 <td><code>VP_PROXY_FILTER_MODE</code></td>
@@ -1853,6 +1881,7 @@ precedence over both the variable and the config key.</p>
 <a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"6000:6000/udp"</span><span class="w"> </span><span class="c1"># UDP</span>
 <a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"3000"</span><span class="w"> </span><span class="c1"># container port on a random host port</span>
 </code></pre></div>
+<p>Published ports are not available in <a href="#strict-network-mode">strict network mode</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Always quote port entries</p>
 <p>YAML 1.1 parses unquoted <code>host:container</code> pairs as base-60 numbers:
@@ -1967,12 +1996,14 @@ automatically on first use.</p>
 <h2 id="the-built-in-proxy">The built-in proxy<a class="headerlink" href="#the-built-in-proxy" title="Permanent link">&para;</a></h2>
 <p>VibePod starts a <code>vibepod-proxy</code> container alongside every agent. It acts as an HTTP(S) MITM proxy and logs all outbound requests to a SQLite database viewable in the Datasette UI (<code>vp logs start</code>).</p>
 <p>The proxy is reachable inside the Docker network as <code>http://vibepod-proxy:8080</code>. It is not published on a host port.</p>
-<p>To disable the proxy globally:</p>
+<p><a href="#strict-network-mode">Strict network mode</a>, on by default, needs the proxy, so
+turn both off together. To disable the proxy globally:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nt">proxy</span><span class="p">:</span>
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">  </span><span class="nt">strict</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </code></pre></div>
 <p>Or at runtime:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nv">VP_PROXY_ENABLED</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>vp<span class="w"> </span>run<span class="w"> </span>claude
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nv">VP_PROXY_ENABLED</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="nv">VP_PROXY_STRICT</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>vp<span class="w"> </span>run<span class="w"> </span>claude
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Podman users</p>
@@ -2032,7 +2063,96 @@ error.</p>
 <p>The filter controls requests that use the injected proxy. A container can
 override its proxy environment or attempt a direct connection unless a
 separate network-control layer prevents that. VibePod warns when explicit
-<code>HTTP_PROXY</code> or <code>HTTPS_PROXY</code> values bypass its identified proxy URL.</p>
+<code>HTTP_PROXY</code> or <code>HTTPS_PROXY</code> values bypass its identified proxy URL.
+<a href="#strict-network-mode">Strict network mode</a> is that layer.</p>
+</div>
+<h3 id="strict-network-mode">Strict network mode<a class="headerlink" href="#strict-network-mode" title="Permanent link">&para;</a></h3>
+<p>Strict network mode is on by default. Without it the proxy is only a path
+the container is asked to take: <code>HTTP_PROXY</code> points at it, but
+<code>curl --noproxy '*' https://example.com</code> or any tool that ignores proxy
+variables still connects directly. Strict network mode removes the direct
+route, so the allow/deny filter and the request log cover everything that
+leaves the container.</p>
+<p>Turning it off is an explicit choice, for good or for one launch:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nt">proxy</span><span class="p">:</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="nt">strict</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>vp<span class="w"> </span>run<span class="w"> </span>claude<span class="w"> </span>--no-strict-network
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>vp<span class="w"> </span>task<span class="w"> </span>create<span class="w"> </span>claude<span class="w"> </span><span class="s2">"summarize the diff"</span><span class="w"> </span>--no-strict-network
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="nv">VP_PROXY_STRICT</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>vp<span class="w"> </span>board<span class="w"> </span>work
+</code></pre></div>
+<p><code>--strict-network</code> turns it back on for one launch when the config disables
+it. <code>vp board work</code> follows the config key and the environment variable.</p>
+<p>Strict mode needs the proxy: with <code>proxy.enabled: false</code> the launch is
+refused until strict mode is turned off as well. Launches that strict mode
+cannot honor stop with an error rather than quietly running unconfined.
+<code>proxy.strict</code> and <code>VP_PROXY_STRICT</code> accept only <code>true</code> or <code>false</code>;
+any other value stops the launch instead of being read as "off".</p>
+<p>How it works:</p>
+<ul>
+<li>VibePod creates a second network, <code>&lt;network&gt;-internal</code>
+  (<code>vibepod-network-internal</code> by default), as a Docker <em>internal</em> network.
+  Containers on it get no route to the outside. On Docker Engine 28.0 or
+  newer the network is also created with gateway mode <code>isolated</code>, so it has
+  no address on the host either.</li>
+<li>The agent container joins only that network.</li>
+<li>The proxy joins both networks: it receives agent traffic on the internal
+  one and reaches the internet over the regular one.</li>
+</ul>
+<p><code>vp list</code> marks such containers with <code>strict</code> in the <code>NETWORK</code> column (JSON
+key <code>network</code>), and they carry the label <code>vibepod.strict-network=true</code>.</p>
+<p>What changes for the agent:</p>
+<ul>
+<li><strong>Published ports are refused.</strong> An internal network cannot publish ports,
+  so a launch with <code>agents.&lt;agent&gt;.ports</code>, <code>--publish</code>, or an agent web UI
+  (such as <code>dsh</code>, which publishes one by default) stops with an error instead
+  of starting without them. <code>codex login</code> needs
+  its callback port: log in once with
+  <code>vp run codex --no-strict-network login</code>.</li>
+<li><strong>Only HTTP(S) leaves the container.</strong> Git over SSH, database connections
+  and other raw TCP or UDP traffic have no route. Use HTTPS remotes.</li>
+<li><strong>Tools that ignore proxy variables fail</strong> instead of bypassing the proxy.</li>
+<li><strong>Host services go through the proxy.</strong> A local model server on
+  <code>host.docker.internal</code> is reached by the proxy, not by the agent, and in
+  <code>allow</code> mode needs an allow-list entry.</li>
+<li><strong>Extra networks must be internal too.</strong> <code>--network &lt;name&gt;</code> is refused
+  unless that network was created with <code>docker network create --internal</code>,
+  and the compose-network prompt is skipped. A routed network would give the
+  container a way around the proxy. VibePod also warns when such a network
+  still has an address on the host: create it with
+  <code>-o com.docker.network.bridge.gateway_mode_ipv4=isolated</code> (and
+  <code>gateway_mode_ipv6=isolated</code> if it has IPv6) on Docker Engine 28.0 or newer.
+  Attach only networks whose services you trust: one that also has a routed
+  network could relay traffic past the proxy, and VibePod cannot detect that.</li>
+<li><strong>External names do not resolve inside the container.</strong> The proxy resolves
+  them. Tools that look a host up before connecting through the proxy fail.</li>
+</ul>
+<p>Limits:</p>
+<ul>
+<li>An allowed host can still carry data out. Strict mode decides <em>where</em>
+  traffic may go, not <em>what</em> it contains: keep the allow-list short.</li>
+<li>Containers in strict mode share one internal network and can reach each
+  other on it.</li>
+<li>Before Docker Engine 28.0 an internal network keeps a gateway address on
+  the host, so services listening on all host interfaces stay reachable from
+  the container. A proxy or DNS server running on the host would be a way
+  out. VibePod warns on such an engine, and when the network was created
+  before an upgrade and is not isolated yet. A network with IPv6 counts as
+  isolated only when both its IPv4 and IPv6 gateways are.</li>
+<li>Docker Engine before 23.0.11, and 24.0 to 25.0.4, can forward DNS lookups
+  from internal networks (CVE-2024-29018), which leaves lookups as a way to
+  leak data. VibePod warns when it starts a strict container on such an
+  engine.</li>
+<li>The container still shares the host kernel; this is network confinement,
+  not a virtual machine.</li>
+<li>A project <code>.vibepod/config.yaml</code> can set <code>proxy.strict: false</code> like any
+  other key. Force strict mode per launch (<code>--strict-network</code>,
+  <code>VP_PROXY_STRICT=true</code>) when the project itself is not trusted.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Podman</p>
+<p>Strict network mode has been developed against Docker's internal
+networks and is not yet verified on Podman.</p>
 </div>
 
 

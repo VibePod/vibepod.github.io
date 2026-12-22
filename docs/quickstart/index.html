@@ -1509,15 +1509,14 @@ machine list</code> shows its name):</p>
 <a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c"># \\.\pipe\&lt;name&gt; becomes npipe:////./pipe/&lt;name&gt;</span>
 <a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="nv">$env:DOCKER_HOST</span> <span class="p">=</span> <span class="s2">"npipe://"</span> <span class="p">+</span> <span class="p">(</span><span class="nv">$pipe</span> <span class="o">-replace</span> <span class="s1">'\\'</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span>
 </code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">Known keyboard limitations on native Windows</p>
-<p>Console input is still read key by key and translated to terminal
-sequences, so a few keys do not reach the agent correctly yet: <code>à</code> can
-swallow the next key (or turn <code>àH</code> into Arrow Up), emoji arrive as <code>??</code>,
-and Alt+key combinations are ignored. Typing everything else, including
-arrows, Home/End, PgUp/PgDn, F1–F12, Shift+Tab and Ctrl+arrows, works.
-The rewrite is tracked in <a href="https://github.com/VibePod/vibepod-cli/issues/242">#242</a>.
-Running <code>vp</code> inside WSL2 avoids these limitations.</p>
+<div class="admonition note">
+<p class="admonition-title">Keys Windows Terminal keeps for itself</p>
+<p>VibePod forwards the keys the terminal passes on as a Linux terminal would
+send them, Alt combinations included. Windows Terminal handles some
+shortcuts itself, though, and those never reach the agent: Alt+Enter
+toggles full screen and Alt+Space opens the window menu, for example. To
+use Alt+Enter (say, for a newline in the agent prompt), remove its
+"Toggle fullscreen" binding in Windows Terminal under Settings → Actions.</p>
 </div>
 <h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:5"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><input id="__tabbed_3_4" name="__tabbed_3" type="radio" /><input id="__tabbed_3_5" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">pip</label><label for="__tabbed_3_2">uv</label><label for="__tabbed_3_3">Homebrew</label><label for="__tabbed_3_4">conda / mamba</label><label for="__tabbed_3_5">pixi</label></div>

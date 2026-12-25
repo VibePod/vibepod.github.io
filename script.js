@@ -355,17 +355,12 @@ if (lightbox) {
   ];
 
   const buildScript = (agent) => [
-    { t: "cmd", text: "pip install vibepod" },
-    { t: "dim", text: "Successfully installed vibepod" },
-    { t: "cmd", text: "vp version" },
-    { t: "out", text: "VibePod CLI: 0.25.0" },
-    { t: "out", text: "Python:      3.12.3" },
-    { t: "out", text: "Docker:      28.3.3" },
     { t: "cmd", text: "vp run " + agent.cmd },
-    { t: "dim", text: "Pulling vibepod/" + agent.cmd + ":latest ████████ 100%" },
-    { t: "ok", text: "✓ " + agent.name + " running in isolated container" },
+    { t: "dim", text: "Pulling image: vibepod/" + agent.cmd + ":latest" },
+    { t: "out", text: "Starting " + agent.cmd + " with image vibepod/" + agent.cmd + ":latest" },
     { t: "cmd", text: "vp logs start" },
-    { t: "ok", text: "✓ Dashboard → http://localhost:8642" }
+    { t: "out", text: "Starting Datasette on http://localhost:8001" },
+    { t: "ok", text: "Datasette is ready" }
   ];
 
   const makeLine = (step) => {

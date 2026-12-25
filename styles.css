@@ -1676,3 +1676,45 @@ p {
     font-size: 0.78rem;
   }
 }
+
+/* ============================================================
+   Hero: short pitch, one primary action, terminal + dashboard
+   ============================================================ */
+.hero-copy h1 {
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  max-width: 20ch;
+}
+
+.hero > * {
+  min-width: 0;
+}
+
+.hero-needs,
+.hero-agents {
+  margin-top: var(--space-3);
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  max-width: 54ch;
+}
+
+.hero-agents {
+  margin-top: var(--space-5);
+}
+
+.hero-copy .hero-actions {
+  margin-top: var(--space-5);
+}
+
+.hero-terminal-visual .hero-terminal-body {
+  height: 232px;
+}
+
+.hero-dashboard {
+  margin-top: var(--space-3);
+}
+
+@media (max-width: 480px) {
+  .hero-terminal-visual .hero-terminal-body {
+    height: 252px;
+  }
+}

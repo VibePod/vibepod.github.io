@@ -71,10 +71,9 @@
   <main id="main-content">
     <section class="hero shell" data-reveal>
       <div class="hero-copy">
-        <p class="eyebrow">Zero-config local agents</p>
-        <h1>One CLI for AI coding agents in isolated containers.</h1>
-        <p class="hero-lead">Built-in local metrics, HTTP traffic tracking, and an analytics dashboard to see what your agents do. Zero config &mdash; just <code>vp run claude</code> in Docker or Podman.</p>
-        <p class="hero-detail">Install VibePod once. Run Claude, Gemini, Codex, Devstral, Copilot, Auggie, OpenCode, Pi, Antigravity, Tau, Jcode, Freebuff, Qwen Code, the DeepSeek Harness, Hermes, Cline, Junie, Cursor, or Warp in an isolated container with a single command. Add reusable prompt recipes with <code>vp skills</code>, and add global or project YAML only when you want shared defaults, custom images, env vars, init scripts, or LLM routing.</p>
+        <p class="eyebrow">Open source, for Docker and Podman</p>
+        <h1>Run coding agents in containers, and see what they send.</h1>
+        <p class="hero-lead">An agent installed on your machine can usually reach your whole home directory. VibePod gives it a container with just your project inside, and records its web requests on your machine so you can check them.</p>
         <div class="install-widget">
           <div class="install-tabs" role="group" aria-label="Choose an install method">
             <button type="button" class="install-tab is-active" data-install="pip" aria-pressed="true">pip</button>
@@ -90,17 +89,12 @@
             <button type="button" class="install-copy" id="install-copy" aria-label="Copy install command to clipboard">Copy</button>
           </div>
         </div>
+        <p class="hero-needs">Then <code>vp run claude</code>. Needs Python 3.10+ and Docker or Podman.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="https://pypi.org/project/vibepod/" target="_blank" rel="noreferrer">Install from PyPI</a>
-          <a class="button button-primary" href="docs/">Docs</a>
-          <a class="button button-ghost" href="https://github.com/VibePod/vibepod-cli" target="_blank" rel="noreferrer">Source</a>
+          <a class="button button-primary" href="tutorials/getting-started/">Get started</a>
+          <a class="button button-ghost" href="https://github.com/VibePod/vibepod-cli" target="_blank" rel="noreferrer">View on GitHub</a>
         </div>
-        <ul class="hero-proof" role="list">
-          <li>Zero config by default</li>
-          <li>Reusable skills</li>
-          <li>Optional YAML overrides</li>
-          <li>Isolated Docker or Podman containers</li>
-        </ul>
+        <p class="hero-agents">Works with Claude Code, Codex, Gemini, Copilot, Cursor, OpenCode and <a href="docs/agents/#supported-agents">13 more agents</a>.</p>
       </div>
       <figure class="hero-visual hero-terminal-visual">
         <div class="hero-terminal">
@@ -112,7 +106,8 @@
           </div>
           <div class="hero-terminal-body" id="hero-terminal-body" aria-hidden="true"></div>
         </div>
-        <figcaption>Run preconfigured coding agents locally from one CLI.</figcaption>
+        <img class="hero-dashboard" src="screenshots/dashboard.png" width="1848" height="833" alt="VibePod dashboard with daily token usage charts and totals across all agents.">
+        <figcaption>Start an agent, then open the dashboard to see its token use and requests.</figcaption>
       </figure>
     </section>
 
